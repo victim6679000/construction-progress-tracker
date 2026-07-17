@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  @apply bg-white text-navy-900;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Hide scrollbars on horizontally scrolling filter chips, keep functionality */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Large, thumb-friendly range slider used for sub-stage progress */
+.slider-touch {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.slider-touch::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    #152e59 0%,
+    #152e59 var(--slider-progress, 50%),
+    #eef2f9 var(--slider-progress, 50%),
+    #eef2f9 100%
+  );
+}
+.slider-touch::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  width: 28px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: #152e59;
+  border: 3px solid white;
+  box-shadow: 0 2px 8px rgba(15, 33, 64, 0.35);
+}
+.slider-touch::-moz-range-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: #eef2f9;
+}
+.slider-touch::-moz-range-progress {
+  height: 8px;
+  border-radius: 9999px;
+  background: #152e59;
+}
+.slider-touch::-moz-range-thumb {
+  height: 28px;
+  width: 28px;
+  border-radius: 50%;
+  background: #152e59;
+  border: 3px solid white;
+  box-shadow: 0 2px 8px rgba(15, 33, 64, 0.35);
+}
+
+/* Safe-area padding so controls aren't obscured by iPhone home indicator */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
